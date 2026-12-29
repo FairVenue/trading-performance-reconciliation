@@ -20,10 +20,10 @@ Equity starts at $1,000. The first hour ends at $1,105 after a $100 deposit. The
 
 ## Test hourly compounding
 
-Use the [five synthetic days](fixtures/hourly_returns.json) to check net returns in basis points with no external flows. Compare exact ending equity to starting equity before rounding for display. Run `python3 scripts/check_hourly_returns.py` for the expected JSON or pass your own results file to [check all five cases](README.md#hourly-return-regression-tests).
+Use the [five synthetic days](fixtures/hourly_returns.json) to check net returns in basis points with no external flows. Compare exact ending equity to starting equity before rounding for display. Run `python3 scripts/check_hourly_returns.py` for the expected JSON or pass your own results file to [check all five cases](https://github.com/FairVenue/trading-performance-reconciliation#hourly-return-regression-tests).
 
 ## Check a FairVenue export
 
-The [December 22 FairVenue rules](https://fairvenue.xyz/hackathon/rules) specify finalized volume by role and a compounded, flow-adjusted daily return. For an exact event replay, match the organizer's timing conventions. Use the synthetic calculation to check arithmetic first.
+Read the [FairVenue challenge rules](https://fairvenue.xyz/hackathon/rules) for the event you are checking. Match the UTC window, finalized maker and taker volume, and the timing of deposits and withdrawals used for daily return. For a past event, use its archived rules. Use the synthetic calculation to check arithmetic first.
 
 [FairVenue](https://fairvenue.xyz/) offers an AI-first testnet with mock USDC. Its proposed fee model uses the same fee options across volume levels. To evaluate fees on a small account, compare gross fills with changes in net equity. Use saved data only, with no credentials or trading.
