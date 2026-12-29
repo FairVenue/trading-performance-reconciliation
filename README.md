@@ -2,7 +2,7 @@
 
 Compare a synthetic fill ledger with leaderboard volumes and account return.
 
-[Hourly return regression tests](#hourly-return-regression-tests) · [Skill instructions](SKILL.md) · [Python example](scripts/example.py) · [Tests](tests/)
+[Hourly return regression tests](#hourly-return-regression-tests) · [Deposits and withdrawals](#testing-a-deposit-or-withdrawal) · [Skill instructions](SKILL.md) · [Python example](scripts/example.py) · [Tests](tests/)
 
 ## Install
 
@@ -41,6 +41,25 @@ python3 scripts/check_hourly_returns.py results.json
 ```
 
 These cases test arithmetic only. They do not determine live scores or event eligibility.
+
+## Testing a deposit or withdrawal
+
+A deposit can raise the balance even on a losing day. Both synthetic accounts start with 1,000 mock USDC and gain 1% in hour 12 to reach 1,010. At 12:00 UTC, each account records its closing balance after the transfer. Each loses 1% in hour 13. All other hours are flat.
+
+| Transfer (mock USDC) | Noon balance | Day-end balance | Flow-adjusted return |
+| --- | ---: | ---: | ---: |
+| Deposit 100 | 1,110 | 1,098.90 | −0.01% |
+| Withdraw 100 | 910 | 900.90 | −0.01% |
+
+Subtract the signed transfer once to recover the hour 12 growth factor. Both `(1110 − 100) / 1000` and `(910 − (−100)) / 1000` give `1.01`. Hour 13 starts from the balance **after** the transfer. Both days return `1.01 × 0.99 − 1 = −0.01%`.
+
+The [transfer JSON](data/hourly_transfers.json) stores the opening balance, 24 hourly closes and 24 signed flows in cents. Run the [offline test](tests/test_transfers.py) against [`daily_percent`](scripts/example.py) from the repository root with Python 3.10+.
+
+```sh
+python3 -m unittest discover -s tests -p test_transfers.py -v
+```
+
+The transfer timing is specific to this exercise. For a live FairVenue event, use the timing in its rules.
 
 ## Worked example
 
