@@ -1,0 +1,27 @@
+{
+  "currency": "mock USDC",
+  "starting_equity": "1000",
+  "external_flows": [],
+  "cases": {
+    "partial_recovery": {
+      "hourly_net_bps": [-1000, 1110, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "expected": {"ending_equity": "999.90", "positive": false}
+    },
+    "full_recovery": {
+      "hourly_net_bps": [-1000, 1120, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "expected": {"ending_equity": "1000.80", "positive": true}
+    },
+    "small_gain": {
+      "hourly_net_bps": [-99, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "expected": {"ending_equity": "1000.001", "positive": true}
+    },
+    "small_loss": {
+      "hourly_net_bps": [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "expected": {"ending_equity": "999.99999", "positive": false}
+    },
+    "flat": {
+      "hourly_net_bps": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "expected": {"ending_equity": "1000", "positive": false}
+    }
+  }
+}

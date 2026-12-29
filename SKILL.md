@@ -18,6 +18,10 @@ Run `python3 scripts/example.py` here. The synthetic fixture uses integer cents 
 
 Equity starts at $1,000. The first hour ends at $1,105 after a $100 deposit. The growth factor is `(1105 − 100) / 1000`. Flat subsequent hours leave the daily return at +0.50%. The ledger shows $200 maker and $101 taker. A displayed taker figure of $100 has a +$1 difference. Return differences are in percentage points.
 
+## Test hourly compounding
+
+Use the [five synthetic days](fixtures/hourly_returns.json) to check net returns in basis points with no external flows. Compare exact ending equity to starting equity before rounding for display. Run `python3 scripts/check_hourly_returns.py` for the expected JSON or pass your own results file to [check all five cases](README.md#hourly-return-regression-tests).
+
 ## Check a FairVenue export
 
 The [December 22 FairVenue rules](https://fairvenue.xyz/hackathon/rules) specify finalized volume by role and a compounded, flow-adjusted daily return. For an exact event replay, match the organizer's timing conventions. Use the synthetic calculation to check arithmetic first.
